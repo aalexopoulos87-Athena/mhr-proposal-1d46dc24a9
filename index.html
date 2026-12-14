@@ -635,8 +635,10 @@ html.mhr-locked .pg,html.mhr-locked .lane,html.mhr-locked .hrpg{filter:blur(9px)
     tick();
     seal(payload('close')).then(function(b){sealed={body:b,active:Math.round(totalActive)};}).catch(function(){});
   }
+  var lastHide=0;
   function onHide(){
     if(!email||locked)return;
+    var nowMs=Date.now(); if(nowMs-lastHide<1500)return; lastHide=nowMs;
     tick();
     if(sealed&&sealed.active!==lastSentActive){post(sealed.body);lastSentActive=sealed.active;}
     send('hidden');
