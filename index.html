@@ -505,4 +505,167 @@ if(q.has('t')){start();var t=parseFloat(q.get('t'))*1000;requestAnimationFrame(f
 else if(!reduce){if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){start();io.disconnect();}});},{threshold:0.35});io.observe(w);}else start();}
 var r=w.querySelector('.hrreplay');if(r)r.addEventListener('click',start);
 var s=w.querySelector('.hrskip');if(s)s.addEventListener('click',function(){if(!w.classList.contains('run'))start();requestAnimationFrame(function(){anims().forEach(function(a){a.currentTime=T;});});var d=document.getElementById('deals')||document.getElementById('hrdeals');if(d)d.scrollIntoView({behavior:'smooth'});});
-})();</script><style id="deals-fast">/* deal cards: reveal on view, decoupled from the scene timeline */@keyframes dl_land0{0%{opacity:0;transform:translateY(-110px) rotate(-8deg) scale(1.1)}75%{opacity:1;transform:translateY(6px) rotate(0deg) scale(1)}100%{opacity:1;transform:none}}@keyframes dl_land1{0%{opacity:0;transform:translateY(-110px) rotate(0deg) scale(1.1)}75%{opacity:1;transform:translateY(6px) rotate(0deg) scale(1)}100%{opacity:1;transform:none}}@keyframes dl_land2{0%{opacity:0;transform:translateY(-110px) rotate(8deg) scale(1.1)}75%{opacity:1;transform:translateY(6px) rotate(0deg) scale(1)}100%{opacity:1;transform:none}}.hrsrun .hrdeal:nth-child(n),.hrsrun .deal:nth-child(n){animation:none}html.dljs .hrdeal,html.dljs #deals .deal{opacity:0}html.dljs.dlin .hrdeal:nth-child(1),html.dljs.dlin #deals .deal:nth-child(1){animation:dl_land0 .55s ease-out 0s both}html.dljs.dlin .hrdeal:nth-child(2),html.dljs.dlin #deals .deal:nth-child(2){animation:dl_land1 .55s ease-out .2s both}html.dljs.dlin .hrdeal:nth-child(3),html.dljs.dlin #deals .deal:nth-child(3){animation:dl_land2 .55s ease-out .4s both}@media(prefers-reduced-motion:reduce){html.dljs .hrdeal,html.dljs #deals .deal{opacity:1;animation:none!important}}</style><script id="deals-fast-js">(function(){var d=document.getElementById('hrdeals')||document.getElementById('deals');if(!d)return;var root=document.documentElement;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;root.classList.add('dljs');var done=false;function show(){if(done)return;done=true;root.classList.add('dlin');}function vis(){var r=d.getBoundingClientRect();var h=window.innerHeight||root.clientHeight;return r.top<h&&r.bottom>0;}if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show();io.disconnect();}});},{threshold:0.1});io.observe(d);}else{if(vis())show();window.addEventListener('scroll',function(){if(vis())show();});}setTimeout(function(){if(vis())show();},1200);})();</script></body></html>
+})();</script><style id="deals-fast">/* deal cards: reveal on view, decoupled from the scene timeline */@keyframes dl_land0{0%{opacity:0;transform:translateY(-110px) rotate(-8deg) scale(1.1)}75%{opacity:1;transform:translateY(6px) rotate(0deg) scale(1)}100%{opacity:1;transform:none}}@keyframes dl_land1{0%{opacity:0;transform:translateY(-110px) rotate(0deg) scale(1.1)}75%{opacity:1;transform:translateY(6px) rotate(0deg) scale(1)}100%{opacity:1;transform:none}}@keyframes dl_land2{0%{opacity:0;transform:translateY(-110px) rotate(8deg) scale(1.1)}75%{opacity:1;transform:translateY(6px) rotate(0deg) scale(1)}100%{opacity:1;transform:none}}.hrsrun .hrdeal:nth-child(n),.hrsrun .deal:nth-child(n){animation:none}html.dljs .hrdeal,html.dljs #deals .deal{opacity:0}html.dljs.dlin .hrdeal:nth-child(1),html.dljs.dlin #deals .deal:nth-child(1){animation:dl_land0 .55s ease-out 0s both}html.dljs.dlin .hrdeal:nth-child(2),html.dljs.dlin #deals .deal:nth-child(2){animation:dl_land1 .55s ease-out .2s both}html.dljs.dlin .hrdeal:nth-child(3),html.dljs.dlin #deals .deal:nth-child(3){animation:dl_land2 .55s ease-out .4s both}@media(prefers-reduced-motion:reduce){html.dljs .hrdeal,html.dljs #deals .deal{opacity:1;animation:none!important}}</style><script id="deals-fast-js">(function(){var d=document.getElementById('hrdeals')||document.getElementById('deals');if(!d)return;var root=document.documentElement;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;root.classList.add('dljs');var done=false;function show(){if(done)return;done=true;root.classList.add('dlin');}function vis(){var r=d.getBoundingClientRect();var h=window.innerHeight||root.clientHeight;return r.top<h&&r.bottom>0;}if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show();io.disconnect();}});},{threshold:0.1});io.observe(d);}else{if(vis())show();window.addEventListener('scroll',function(){if(vis())show();});}setTimeout(function(){if(vis())show();},1200);})();</script>
+<style id="mhr-gate-css">
+.mhr-locked body,.mhr-locked{overflow:hidden!important}
+html.mhr-locked .pg,html.mhr-locked .lane,html.mhr-locked .hrpg{filter:blur(9px);transition:filter .35s ease}
+#mhr-gate{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(7,14,34,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#mhr-gate[hidden]{display:none}
+#mhr-gate .mhr-card{position:relative;width:100%;max-width:440px;background:linear-gradient(160deg,#0B1D3F 0%,#1B3270 58%,#4a1230 100%);color:#fff;border-radius:14px;padding:34px 32px 28px;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(242,182,50,.55);overflow:hidden;font-family:Inter,system-ui,sans-serif}
+#mhr-gate .mhr-card:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(90deg,#F2B632 0 30px,#C8102E 30px 42px,#fff 42px 48px)}
+#mhr-gate .mhr-logo{display:block;height:46px;margin:4px auto 14px}
+#mhr-gate .mhr-eyebrow{margin:0;text-align:center;font:700 11px BC,"Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#FFD873}
+#mhr-gate h2.mhr-title{display:block;margin:6px 0 4px;text-align:center;font:400 34px/1 Bebas,Impact,sans-serif;letter-spacing:.03em;color:#fff}
+#mhr-gate h2.mhr-title i{display:block;font-style:normal;color:#F2B632}
+#mhr-gate .mhr-sub{margin:8px 0 18px;text-align:center;font:400 14px/1.45 Inter,sans-serif;color:#dfe5f5}
+#mhr-gate label.mhr-field{display:block;margin:0 0 12px}
+#mhr-gate label.mhr-field span{display:block;margin:0 0 6px;font:700 11px BC,"Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#FFD873}
+#mhr-gate input[type=email]{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:8px;border:1.5px solid rgba(242,182,50,.7);background:#fff;color:#0B1D3F;font:500 16px Inter,sans-serif;outline:none}
+#mhr-gate input[type=email]:focus{border-color:#F2B632;box-shadow:0 0 0 3px rgba(242,182,50,.35)}
+#mhr-gate label.mhr-consent{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;font:400 12.5px/1.45 Inter,sans-serif;color:#dfe5f5;cursor:pointer}
+#mhr-gate label.mhr-consent input{margin:2px 0 0;width:17px;height:17px;accent-color:#F2B632;flex:none}
+#mhr-gate .mhr-err{min-height:18px;margin:0 0 10px;font:600 13px Inter,sans-serif;color:#FFB3B3}
+#mhr-gate button.mhr-btn{width:100%;padding:13px 16px;border:0;border-radius:8px;background:linear-gradient(90deg,#C8102E,#e0243f);color:#fff;font:800 15px BC,"Barlow Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 20px rgba(200,16,46,.35)}
+#mhr-gate button.mhr-btn:hover{filter:brightness(1.08)}
+#mhr-gate .mhr-foot{margin:14px 0 0;text-align:center;font:600 10.5px BC,"Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9fb0d8}
+@media (max-width:480px){#mhr-gate .mhr-card{padding:28px 20px 22px}#mhr-gate h2.mhr-title{font-size:30px}}
+</style>
+<div id="mhr-gate" role="dialog" aria-modal="true" aria-labelledby="mhr-gate-title" hidden>
+  <div class="mhr-card">
+    <img class="mhr-logo" src="assets/godpack-logo-white.png" alt="Godpack Games">
+    <p class="mhr-eyebrow">Private proposal</p>
+    <h2 class="mhr-title" id="mhr-gate-title">Marvel Hero Rush<i>US &amp; Europe Partnership Proposal</i></h2>
+    <p class="mhr-sub">Enter your email to read the proposal.</p>
+    <form id="mhr-gate-form" novalidate>
+      <label class="mhr-field"><span>Email address</span><input type="email" name="email" inputmode="email" autocomplete="email" maxlength="254" required></label>
+      <label class="mhr-consent"><input type="checkbox" name="consent" required><span>I agree that my email address and reading activity on this proposal may be recorded, so Godpack Games can follow up.</span></label>
+      <p class="mhr-err" role="alert" aria-live="polite"></p>
+      <button class="mhr-btn" type="submit">Agree and enter</button>
+    </form>
+    <p class="mhr-foot">Godpack Games &times; Card Fun &middot; Confidential</p>
+  </div>
+</div>
+<script id="mhr-gate-js">
+(function(){
+  var TOPIC='mhr-2e8be9f3fbf557046bbabb44537b19de', PK='MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuy3ZDe7ER8p4YwttvcjEvbdbcZg0ppZRcTga5TDgDbfHYLkRa3IgfyJwCRcNVMzhZYMaaJeNbNbg5En/G93++3RDlaAQsTWJuaguvJX26oRTYCLbcyhaJTWCLz/g7JpbKZJ9tqS7UoViWnwcxJhsM5ijtYNmnDv5SOE7XKVkcafG9Trn6HslvNk0MLesAIxaPu/hE52ceqIe0txHEZE3WFUayAxTfSScn/n5MeVmO0yM8IN9yx6JHYFl9EMC4BpjHzmYVfgBZnAULkDh34exMh9kqHMY3Pf9MHdqRrG49vVHEJPDQiqPuWALcjFDtPNJn1BBrMsuv12I4VSCeAhiHQIDAQAB';
+  var ENDPOINT='https://ntfy.sh/'+TOPIC, HEARTBEAT_MS=60000;
+  var KEY_EMAIL='mhr_email';
+  var root=document.documentElement, gate=document.getElementById('mhr-gate');
+  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+  function uuid(){try{return crypto.randomUUID();}catch(e){return 'v'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);}}
+  function b64(buf){var s='',b=new Uint8Array(buf);for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s);}
+  var email=ls(KEY_EMAIL)||'', returning=!!email, vid=uuid(), openedAt=null;
+  var locked=true, totalActive=0, lastTick=0, sections=[], spent={}, inView=new Set(), lastSentActive=-1, sealed=null;
+  /* encryption: RSA-OAEP 2048 wraps a per-visit AES-GCM 256 key; only the private key holder can read events */
+  var enc=null;
+  var cryptoReady=(function(){
+    try{
+      if(!(window.crypto&&crypto.subtle))return Promise.resolve();
+      var der=Uint8Array.from(atob(PK),function(c){return c.charCodeAt(0);});
+      return crypto.subtle.importKey('spki',der,{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']).then(function(pub){
+        return crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt']).then(function(k){
+          return crypto.subtle.exportKey('raw',k).then(function(raw){return crypto.subtle.encrypt({name:'RSA-OAEP'},pub,raw);}).then(function(wk){enc={k:k,wk:b64(wk)};});
+        });
+      }).catch(function(){});
+    }catch(e){return Promise.resolve();}
+  })();
+  function seal(obj){
+    if(!enc)return Promise.reject(new Error('no crypto'));
+    var iv=crypto.getRandomValues(new Uint8Array(12));
+    return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},enc.k,new TextEncoder().encode(JSON.stringify(obj))).then(function(ct){return 'v1.'+enc.wk+'.'+b64(iv)+'.'+b64(ct);});
+  }
+  function post(body){
+    if(!body)return;
+    window.MHR_SENT=(window.MHR_SENT||0)+1;
+    try{if(navigator.sendBeacon&&navigator.sendBeacon(ENDPOINT,body))return;}catch(e){}
+    try{fetch(ENDPOINT,{method:'POST',body:body,keepalive:true,mode:'no-cors'});}catch(e){}
+  }
+  function labelFor(pg,i){
+    var f=pg.querySelector('.foot span:last-child'), t=f?f.textContent.trim():'';
+    var h=pg.querySelector('.top b'), name=h?h.textContent.trim():'';
+    if(pg.classList.contains('cover'))return 'Page 1: Cover';
+    if(pg.id==='options-scene')return 'Options scene';
+    var m=t.match(/^(\d+)\s*\/\s*9/); if(m)return 'Page '+m[1]+': '+name;
+    return 'Section '+(i+1)+': '+name;
+  }
+  function setupSections(){
+    [].slice.call(document.querySelectorAll('.pg')).forEach(function(pg,i){sections.push({label:labelFor(pg,i),el:pg,main:true});});
+    var deals=document.getElementById('hrdeals'); if(deals)sections.push({label:'Deals (three options)',el:deals,main:false});
+    sections.forEach(function(s){spent[s.label]=0;});
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)inView.add(e.target);else inView.delete(e.target);});},{threshold:[0,0.25,0.5,0.75,1]});
+      sections.forEach(function(s){io.observe(s.el);});
+    } else sections.forEach(function(s){inView.add(s.el);});
+  }
+  function visiblePx(el){var r=el.getBoundingClientRect(),h=window.innerHeight||root.clientHeight;return Math.max(0,Math.min(r.bottom,h)-Math.max(r.top,0));}
+  function tick(){
+    var now=performance.now();
+    if(lastTick&&!locked&&document.visibilityState==='visible'){
+      var dt=Math.min((now-lastTick)/1000,5); totalActive+=dt;
+      var best=null,bestPx=0;
+      sections.forEach(function(s){
+        if(!inView.has(s.el))return;
+        var px=visiblePx(s.el);
+        if(s.main){if(px>bestPx){best=s;bestPx=px;}}
+        else{var hh=s.el.getBoundingClientRect().height||1;if(px/hh>=0.4)spent[s.label]+=dt;}
+      });
+      if(best)spent[best.label]+=dt;
+    }
+    lastTick=now;
+  }
+  function payload(kind){
+    var secs={};Object.keys(spent).forEach(function(k){if(spent[k]>=1)secs[k]=Math.round(spent[k]);});
+    return {kind:kind,visit_id:vid,email:email,returning:returning,opened_at:openedAt,sent_at:new Date().toISOString(),
+      active_seconds:Math.round(totalActive),sections:secs,user_agent:navigator.userAgent.slice(0,200),
+      referrer:(document.referrer||'').slice(0,200),screen:screen.width+'x'+screen.height,lang:navigator.language||''};
+  }
+  function send(kind,force){
+    if(!email||locked)return;
+    tick();
+    var a=Math.round(totalActive);
+    if(!force&&a===lastSentActive)return;
+    lastSentActive=a;
+    var p=payload(kind);
+    window.MHR_TRACK_LOG=(window.MHR_TRACK_LOG||[]);window.MHR_TRACK_LOG.push(p);
+    cryptoReady.then(function(){return seal(p);}).then(post).catch(function(){});
+  }
+  /* keep a sealed cumulative snapshot ready, so the close beacon can go out synchronously */
+  function refreshSnapshot(){
+    if(!email||locked||!enc)return;
+    tick();
+    seal(payload('close')).then(function(b){sealed={body:b,active:Math.round(totalActive)};}).catch(function(){});
+  }
+  function onHide(){
+    if(!email||locked)return;
+    tick();
+    if(sealed&&sealed.active!==lastSentActive){post(sealed.body);lastSentActive=sealed.active;}
+    send('hidden');
+  }
+  function unlock(em){
+    email=em; locked=false; gate.hidden=true; root.classList.remove('mhr-locked');
+    openedAt=new Date().toISOString(); lastTick=performance.now();
+    send('open',true);
+  }
+  function lock(){locked=true;gate.hidden=false;root.classList.add('mhr-locked');setTimeout(function(){var i=gate.querySelector('input[type=email]');if(i)i.focus();},50);}
+  function valid(e){return /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[A-Za-z]{2,}$/.test(e);}
+  function init(){
+    setupSections();
+    var form=document.getElementById('mhr-gate-form'), err=gate.querySelector('.mhr-err');
+    form.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var em=form.email.value.trim().toLowerCase();
+      if(!valid(em)){err.textContent='Please enter a valid email address.';form.email.focus();return;}
+      if(!form.consent.checked){err.textContent='Please tick the box to agree before entering.';return;}
+      err.textContent=''; ls(KEY_EMAIL,em); unlock(em);
+    });
+    if(email&&valid(email))unlock(email); else lock();
+    setInterval(tick,1000);
+    setInterval(refreshSnapshot,5000);
+    setInterval(function(){if(document.visibilityState==='visible')send('heartbeat');},HEARTBEAT_MS);
+    document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')onHide();else lastTick=performance.now();});
+    window.addEventListener('pagehide',onHide);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
+</body></html>
